@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="VideoLeaf">
+  <rect width="96" height="96" rx="22" fill="#efedff"/>
+  <g transform="translate(18 12)">
+    <rect x="2" y="8" width="40" height="52" rx="10" fill="#b7b6ff" transform="rotate(-9 22 34)"/>
+    <rect x="16" y="3" width="44" height="58" rx="10" fill="#6256e8"/>
+    <path d="M27 18h22M27 28h22M27 38h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>拾页 · 视频笔记</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav>
+<button id="brand" aria-label="拾页首页"><svg viewBox="0 0 38 38" width="37" height="37" aria-hidden="true"><rect x="3" y="6" width="24" height="29" rx="6" fill="#b7b6ff" transform="rotate(-9 15 20)"/><rect x="9" y="3" width="25" height="31" rx="6" fill="#6256e8"/><path d="M16 12h11m-11 6h11m-11 6h6" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>拾页</button>
+<div class="navlinks"><button id="home">我的笔记</button><button id="favorites">收藏</button><button id="review">今日复习 <span id="due"></span></button></div>
+<div class="grow"></div><button id="global" data-icon="talk" title="知识库问答"><span>知识库问答</span></button><button id="plugin" data-icon="plug" aria-label="浏览器插件" title="浏览器插件"></button><button id="config" data-icon="gear" aria-label="设置" title="设置"></button>
+</nav></header>
+<main>
+<section id="desk">
+<div id="composer">
+<div class="composebox">
+<h1>从视频生成笔记</h1>
+<form id="linkform">
+<span data-icon="link"></span><input id="videoUrl" aria-label="视频链接" type="text" placeholder="粘贴视频链接或分享文字…" required autocomplete="off">
+<button id="generate" class="primary" data-icon="spark">生成笔记</button>
+</form>
+<div class="quick"><button id="fileNew" data-icon="upload">上传文件</button><button id="textNew" data-icon="doc">粘贴文本</button><button id="multiNew" data-icon="layers">新建课程笔记</button></div>
+<div id="apiMode" class="dim" hidden></div></div>
+<svg class="art" viewBox="0 0 315 218" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="cover" x2=".9" y2=".9"><stop stop-color="#ada8ff"/><stop offset="1" stop-color="#5642d4"/></linearGradient>
+<linearGradient id="film" x2=".8" y2=".85"><stop stop-color="#8d88ff"/><stop offset="1" stop-color="#5044db"/></linearGradient>
+<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".8" stop-color="#f7f7ff"/><stop offset="1" stop-color="#dfdcff"/></linearGradient>
+<filter id="shadow" x="-60%" y="-60%" width="230%" height="250%"><feDropShadow dx="2" dy="8" stdDeviation="7" flood-color="#4534ac" flood-opacity=".20"/></filter>
+</defs>
+<path d="M5 125C63 187 285 213 303 108S101 -1 29 94" stroke="#b6aef7" stroke-dasharray="4 6"/>
+<g transform="translate(123,12) rotate(12)" filter="url(#shadow)">
+<rect y="9" width="130" height="166" rx="12" fill="url(#cover)"/>
+<rect x="8" y="6" width="118" height="163" rx="9" fill="#d2d1f9"/>
+<rect x="6" y="2" width="119" height="162" rx="9" fill="white" stroke="#c3bffa"/>
+<rect x="4" width="120" height="160" rx="10" fill="url(#paper)"/>
+<path d="M91 141v31l8-6 9 6v-31" fill="#ffae71"/>
+<path d="M31 34h49" stroke="#7267eb" stroke-width="8" stroke-linecap="round"/>
+<path d="M31 56h67M31 71h55M31 86h70M31 101h45M31 116h68M31 131h30" stroke="#cec9fc" stroke-width="5" stroke-linecap="round"/>
+<path d="M-5 22H9M-5 44H9M-5 66H9M-5 88H9M-5 110H9M-5 132H9" stroke="#7165e6" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="translate(36 90) rotate(-12)" filter="url(#shadow)">
+<rect y="4" width="103" height="78" rx="15" fill="#5446c9"/><rect width="103" height="78" rx="15" fill="url(#film)" stroke="#c0bcff"/>
+<path d="M43 22q0-5 5-2l20 13q5 3 0 6L48 51q-5 3-5-2Z" fill="#fff"/>
+<path d="M16 63H87" stroke="#a59aff" stroke-width="3" stroke-linecap="round"/><path d="M16 63H49" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="49" cy="63" r="4" fill="#fff"/>
+</g>
+<g transform="translate(263 95) rotate(39)" filter="url(#shadow)"><rect width="15" height="92" rx="6" fill="#ffab5d"/><path d="M4 14v69" stroke="#ffdb92" stroke-width="5"/><path d="M0 85h15l-7 20Z" fill="#ffd6ac"/><path d="M5 98h6l-3 7Z" fill="#51438b"/><path d="M0 11h15" stroke="#f5f7fa" stroke-width="5"/></g>
+<path d="M65 29q2 15 16 17-14 2-16 17-3-15-17-17 14-2 17-17M269 52q1 10 11 11-10 2-11 12-2-10-12-12 10-1 12-11" fill="#8576ec"/>
+<circle cx="37" cy="72" r="4" fill="#ffb266"/><circle cx="257" cy="185" r="5" fill="#aeabf9"/>
+</svg></div>
+<div class="librarybar"><h2 id="shelf">全部笔记</h2><span id="count"></span><div class="grow"></div><div class="search" data-icon="search"><input id="search" type="search" placeholder="搜索笔记或转录" aria-label="搜索笔记或转录"></div><select id="sort" aria-label="排序"><option value="new">最近添加</option><option value="old">最早创建</option><option value="title">按标题</option></select></div>
+<div id="items"></div>
+</section>
+<div id="reader" hidden>
+<div class="readerbar"><button id="backHome" data-icon="back">笔记库</button><div class="grow"></div><button id="new" data-icon="plus">新建笔记</button><button id="export" data-icon="down">导出笔记</button></div>
+<div id="chapterPanel"></div><article id="page"></article>
+</div>
+</main>
+<dialog id="modal"><form id="form"><div class="line"><h2 id="caption"></h2><button type="button" aria-label="关闭" id="close">✕</button></div><div id="fields"></div><p id="error"></p><button class="primary" id="submit">确认</button></form></dialog>
+<div id="toast" role="status" hidden></div><script src="study.js"></script><script src="lesson.js"></script><script src="books.js"></script><script src="app.js"></script></body></html>

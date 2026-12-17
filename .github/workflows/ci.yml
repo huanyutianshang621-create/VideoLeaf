@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Windows, Python ${{ matrix.python-version }})
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Python syntax check
+        run: >
+          python -m py_compile app.py engine.py books.py study.py importers.py
+          vision.py download_models.py tests/helpers.py tests/test_core.py
+          tests/test_server.py tests/test_download.py
+
+      - name: JavaScript syntax check
+        run: |
+          node --check ui/app.js
+          node --check ui/books.js
+          node --check ui/lesson.js
+          node --check ui/study.js
+          node --check extension/worker.js
+          node --check extension/rec.js
+          node --check extension/popup.js
+
+      - name: Validate extension manifest
+        run: |
+          python -c "import json; d=json.load(open('extension/manifest.json', encoding='utf-8')); assert d['manifest_version']==3 and d['version']=='1.4.0'"
+
+      - name: PowerShell syntax check
+        shell: pwsh
+        run: |
+          $failed = $false
+          foreach ($file in 'setup.ps1', 'build.ps1') {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $file), [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              $errors | Format-List
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Unit and server tests (mocked LLM, temporary database)
+        env:
+          LEAF_SILENT: "1"
+        run: python -m unittest discover -s tests -v

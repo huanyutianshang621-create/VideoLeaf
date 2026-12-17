@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "拾页 · VideoLeaf",
+  "version": "1.4.0",
+  "minimum_chrome_version": "116",
+  "description": "提取当前页字幕、发送视频链接或录制标签页音频到本机拾页知识库。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmyf1EjqIcY+tveKhhlhkNg8MylTqz4IlBBWLH3LxUtCz8iCvJYXEgxcQaohd0AsoD1LMFGUASSPL30llQ1otAYbzYMJ8W2ExjPmEsdSXCVNzwwfM6aYklqY5gM3dEfFPTQVhRbGStT69ScZtqO3Vls5OWyvg+Ao91PolowIMSpnbooI6AtOaPkcoJ4K14XhuTnA+VSpk4GE6oUsldeQ+XwR1PU6O46wVCdoK19uKLOtKBla+yW3jEl4gNJEcmH8Lybysz8psCoyl2F72m53+Mi9ZEA2/W8+kBwdXCbId42R1DmRVP4AV2uUTo6VaWqJl5ED96FuX+SHigjKszxE5NwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabCapture",
+    "offscreen",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U"
+      }
+    }
+  }
+}
