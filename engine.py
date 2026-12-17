@@ -50,7 +50,10 @@ def simplified(text):
     return out.value if f(0x0804,0x02000000,text,-1,out,n) else text
 def transcribe(path,tmp,cfg):
     run([R/'ffmpeg.exe','-nostdin','-v','error','-protocol_whitelist','file,pipe','-i',path,'-vn','-ar',16000,'-ac',1,'-c:a','pcm_s16le','-rf64','auto','a.wav'],cwd=tmp)
-    run([R/'Release/whisper-cli.exe','-m',R/'base.bin','-f','a.wav','-l',cfg['language'],'-t',8,'-oj','-of','out','-np','-ml',90],7200,tmp)
+    # whisper.cpp opens the model with a narrow path on Windows and fails on non-ASCII
+    # paths; run it from the runtime directory with a relative model name and
+    # pass the audio/output via paths it handles.
+    run([R/'Release/whisper-cli.exe','-m','base.bin','-f',str((tmp/'a.wav').resolve()),'-l',cfg['language'],'-t',8,'-oj','-of',str((tmp/'out').resolve()),'-np','-ml',90],7200,R)
     result=json.loads((tmp/'out.json').read_text('utf8'))
     convert=simplified if result.get('result',{}).get('language')=='zh' else str
     return [[x['offsets']['from']//1000,convert(x['text'].strip())] for x in result['transcription'] if x['text'].strip()]
